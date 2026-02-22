@@ -1,0 +1,95 @@
+<!-- Hero Section for Media App -->
+<div class="hero bg-gradient-to-r from-purple-600 to-blue-600 text-white py-20">
+  <div class="container mx-auto px-6 text-center">
+    <h1 class="text-5xl md:text-6xl font-bold mb-6">
+      Your OTT Media Platform
+    </h1>
+    <p class="text-xl mb-8 max-w-2xl mx-auto">
+      Upload, stream, and share videos with creators worldwide. 
+      Start creating today!
+    </p>
+    
+    <% if user_signed_in? %>
+      <!-- Logged in: Dashboard CTA -->
+      <%= link_to 'Upload Media', new_media_item_path, 
+          class: 'bg-white text-purple-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition' %>
+      <%= link_to 'My Dashboard', dashboard_path, 
+          class: 'ml-4 bg-transparent border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-purple-600 transition' %>
+    <% else %>
+      <!-- Embedded Devise Signup Form -->
+      <div class="signup-section max-w-md mx-auto mt-12 p-8 bg-white/10 backdrop-blur rounded-2xl">
+        <h2 class="text-2xl font-bold mb-6">Join Free Today</h2>
+        
+        <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: 'space-y-4' }) do |f| %>
+          <% if resource.errors.any? %>
+            <div id="error_explanation" class="bg-red-500/20 border border-red-500 text-red-100 px-4 py-3 rounded-lg mb-4">
+              <h2 class="font-semibold mb-2"><%= pluralize(resource.errors.count, 'error') %> prohibited this signup:</h2>
+              <ul class="list-disc list-inside text-sm">
+                <% resource.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+          
+          <div class="field">
+            <%= f.label :username, 'Username', class: 'block text-sm font-medium mb-2' %>
+            <%= f.text_field :username, autofocus: true, required: true, 
+                class: 'w-full px-4 py-3 rounded-xl border border-white/20 bg-white/20 backdrop-blur text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400' %>
+          </div>
+          
+          <div class="field">
+            <%= f.label :email, class: 'block text-sm font-medium mb-2' %>
+            <%= f.email_field :email, autofocus: true, autocomplete: 'email', required: true,
+                class: 'w-full px-4 py-3 rounded-xl border border-white/20 bg-white/20 backdrop-blur text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400' %>
+          </div>
+          
+          <div class="field">
+            <%= f.label :password, class: 'block text-sm font-medium mb-2' %>
+            <% if @minimum_password_length %>
+              <em>(<%= @minimum_password_length %> characters minimum)</em>
+            <% end %>
+            <%= f.password_field :password, autocomplete: 'new-password', required: true,
+                class: 'w-full px-4 py-3 rounded-xl border border-white/20 bg-white/20 backdrop-blur text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400' %>
+          </div>
+          
+          <div class="field">
+            <%= f.label :password_confirmation, 'Confirm Password', class: 'block text-sm font-medium mb-2' %>
+            <%= f.password_field :password_confirmation, autocomplete: 'new-password', required: true,
+                class: 'w-full px-4 py-3 rounded-xl border border-white/20 bg-white/20 backdrop-blur text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400' %>
+          </div>
+          
+          <%= f.submit 'Sign Up Free', 
+              class: 'w-full bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white font-bold py-4 px-6 rounded-xl text-lg transition-all duration-300 shadow-lg hover:shadow-xl' %>
+        <% end %>
+        
+        <div class="mt-6 text-center text-sm">
+          Already have account? 
+          <%= link_to 'Sign In', new_user_session_path, class: 'text-purple-200 hover:text-white font-semibold' %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<!-- Featured Media Grid (below hero) -->
+<% if @featured_media.any? %>
+  <section class="container mx-auto px-6 py-20">
+    <h2 class="text-3xl font-bold text-center mb-12">Featured Videos</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <% @featured_media.each do |media| %>
+        <div class="media-card bg-white rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-all">
+          <%= image_tag media.thumbnail_key, class: 'w-full h-48 object-cover', alt: media.title %>
+          <div class="p-6">
+            <h3 class="font-bold text-xl mb-2"><%= link_to media.title, media_item_path(media) %></h3>
+            <p class="text-gray-600 mb-4"><%= media.description.truncate(100) %></p>
+            <div class="flex justify-between items-center text-sm text-gray-500">
+              <span><%= pluralize(media.total_views, 'view') %></span>
+              <span><%= media.avg_rating %> ★</span>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </section>
+<% end %>

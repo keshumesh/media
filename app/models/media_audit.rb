@@ -1,0 +1,2 @@
+class MediaAudit < ApplicationRecord
+end

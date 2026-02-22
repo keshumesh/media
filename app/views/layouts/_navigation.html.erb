@@ -1,0 +1,25 @@
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex space-x-8">
+  <%= link_to 'Home', root_path, class: 'text-gray-100 hover:text-white font-medium transition' %>
+  <%= link_to 'Browse', media_items_path, class: 'text-gray-100 hover:text-white font-medium transition' %>
+  <% if user_signed_in? && current_user.creator_or_higher? %>
+    <%= link_to 'Upload', new_media_item_path, class: 'text-gray-100 hover:text-white font-medium transition' %>
+  <% end %>
+</nav>
+
+<!-- Mobile Navigation Menu -->
+<div class="md:hidden">
+  <details class="relative inline-block">
+    <summary class="cursor-pointer text-white font-medium py-2 px-3 hover:bg-purple-700 rounded-lg transition list-none">
+      ☰ Menu
+    </summary>
+    <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl z-50 py-2">
+      <%= link_to 'Home', root_path, class: 'block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition' %>
+      <%= link_to 'Browse', media_items_path, class: 'block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition' %>
+      <% if user_signed_in? && current_user.creator_or_higher? %>
+        <%= link_to 'Upload', new_media_item_path, class: 'block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition' %>
+        <%= link_to 'Dashboard', dashboard_path, class: 'block px-4 py-2 text-gray-700 hover:bg-purple-50 hover:text-purple-600 transition' %>
+      <% end %>
+    </div>
+  </details>
+</div>

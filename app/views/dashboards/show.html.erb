@@ -1,0 +1,144 @@
+<!-- Dashboard Layout -->
+<div class="min-h-screen bg-gray-50 py-12">
+  <div class="container mx-auto px-6">
+    
+    <!-- Header with Welcome & Quick Stats -->
+    <div class="mb-12">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
+        <div>
+          <h1 class="text-4xl font-bold text-gray-900">
+            Welcome back, <%= current_user.username %>
+          </h1>
+          <p class="text-xl text-gray-600 mt-2">
+            <%= current_user.role&.titleize %> Dashboard
+          </p>
+        </div>
+        <div class="flex space-x-4 mt-4 md:mt-0">
+          <%= link_to 'Upload New Media', new_media_item_path, 
+              class: 'bg-gradient-to-r from-purple-500 to-blue-500 hover:from-purple-600 hover:to-blue-600 text-white px-8 py-3 rounded-xl font-semibold shadow-lg hover:shadow-xl transition-all' %>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="stat-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-shadow">
+          <div class="flex items-center">
+            <div class="p-3 bg-purple-100 rounded-xl">
+              <svg class="w-8 h-8 text-purple-600" fill="currentColor"><!-- video icon --></svg>
+            </div>
+            <div class="ml-6">
+              <p class="text-3xl font-bold text-gray-900"><%= @user_stats[:total_uploads] %></p>
+              <p class="text-gray-600">Total Uploads</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-shadow">
+          <div class="flex items-center">
+            <div class="p-3 bg-blue-100 rounded-xl">
+              <svg class="w-8 h-8 text-blue-600" fill="currentColor"><!-- eye icon --></svg>
+            </div>
+            <div class="ml-6">
+              <p class="text-3xl font-bold text-gray-900"><%= number_with_delimiter(@user_stats[:total_views]) %></p>
+              <p class="text-gray-600">Total Views</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-shadow">
+          <div class="flex items-center">
+            <div class="p-3 bg-yellow-100 rounded-xl">
+              <svg class="w-8 h-8 text-yellow-600" fill="currentColor"><!-- star icon --></svg>
+            </div>
+            <div class="ml-6">
+              <p class="text-3xl font-bold text-gray-900"><%= @user_stats[:avg_rating] %> ★</p>
+              <p class="text-gray-600">Avg Rating</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-shadow">
+          <div class="flex items-center">
+            <div class="p-3 bg-green-100 rounded-xl">
+              <svg class="w-8 h-8 text-green-600" fill="currentColor"><!-- check icon --></svg>
+            </div>
+            <div class="ml-6">
+              <p class="text-3xl font-bold text-gray-900"><%= @user_stats[:published] %></p>
+              <p class="text-gray-600">Published</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Role-Based Sections -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- Recent Uploads -->
+      <div class="lg:col-span-2">
+        <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+          <h2 class="text-2xl font-bold mb-6 flex items-center">
+            <svg class="w-7 h-7 mr-3 text-purple-600" fill="currentColor"><!-- clock icon --></svg>
+            Recent Uploads
+          </h2>
+          
+          <% if @recent_uploads.any? %>
+            <div class="space-y-4">
+              <% @recent_uploads.each do |media| %>
+                <%= render partial: 'media_items/card', locals: { media: media } %>
+              <% end %>
+            </div>
+          <% else %>
+            <div class="text-center py-12 text-gray-500">
+              <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="currentColor"><!-- upload icon --></svg>
+              <p>No uploads yet. <%= link_to 'Upload your first video!', new_media_item_path, class: 'text-purple-600 hover:underline font-semibold' %></p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+
+      <!-- Quick Actions / Moderation Queue -->
+      <div>
+        <!-- Moderation Queue (if moderator+) -->
+        <% if current_user.moderator_or_higher? && @awaiting_moderation.present? %>
+          <div class="bg-white rounded-2xl shadow-lg p-8 border border-gray-100 mb-6">
+            <h3 class="text-xl font-bold mb-4">Moderation Queue</h3>
+            <div class="space-y-3">
+              <% @awaiting_moderation.each do |media| %>
+                <div class="p-3 bg-gray-50 rounded-xl text-sm">
+                  <%= link_to media.title.truncate(40), [:admin, media], class: 'font-semibold hover:text-purple-600' %>
+                  <span class="block text-xs text-gray-500">Processing...</span>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+
+        <!-- Quick Actions -->
+        <div class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-2xl shadow-lg p-8 border border-purple-100">
+          <h3 class="text-xl font-bold mb-6 text-gray-900">Quick Actions</h3>
+          <div class="space-y-3">
+            <%= link_to 'New Media Upload', new_media_item_path, class: 'w-full block p-4 bg-white rounded-xl border-2 border-purple-200 hover:border-purple-400 hover:shadow-md transition-all text-purple-800 font-semibold text-center' %>
+            <%= link_to 'Profile Settings', edit_user_registration_path, class: 'w-full block p-4 bg-white rounded-xl border-2 border-gray-200 hover:border-gray-400 hover:shadow-md transition-all text-gray-800 font-semibold text-center' %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Playlists (Footer Section) -->
+    <% if @top_playlists.any? %>
+      <div class="mt-12 bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
+        <h2 class="text-2xl font-bold mb-6">Top Playlists</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <% @top_playlists.each do |playlist| %>
+            <div class="playlist-card p-6 border rounded-xl hover:shadow-lg transition-shadow">
+              <%= image_tag playlist.thumbnail_key || 'default-playlist.jpg', class: 'w-full h-32 object-cover rounded-lg mb-4' %>
+              <h4 class="font-bold"><%= link_to playlist.name, playlist %></h4>
+              <p class="text-sm text-gray-600"><%= number_with_delimiter(playlist.total_views) %> views</p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
