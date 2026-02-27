@@ -1,0 +1,32 @@
+<!-- app/views/components/_card.html.erb -->
+<%# 
+  Card component for content containers
+  
+  Usage:
+  <% render 'components/card', title: 'User Profile' do %>
+    <p>Card content goes here...</p>
+  <% end %>
+  
+  - title: Card title (optional)
+  - subtitle: Card subtitle (optional)
+  - padding: 'sm', 'md', 'lg' (default: 'md')
+%>
+
+<% padding ||= 'md' %>
+<% padding_class = padding == 'sm' ? 'px-4 py-3' : padding == 'lg' ? 'px-8 py-6' : 'px-6 py-4' %>
+
+<div class="card">
+  <% if title %>
+    <div class="card-header">
+      <h3 class="text-lg font-semibold text-gray-900">
+        <%= title %>
+      </h3>
+      <% if subtitle %>
+        <p class="text-sm text-gray-600 mt-1"><%= subtitle %></p>
+      <% end %>
+    </div>
+  <% end %>
+  <div class="<%= padding_class %>">
+    <%= yield %>
+  </div>
+</div>

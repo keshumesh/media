@@ -6,46 +6,64 @@ class MediaItemPolicy < ApplicationPolicy
     @record = record
   end
 
-  # NEW action - Show the form (GET /media_items/new)
+  # ADMIN ONLY: Show the upload form (GET /media_items/new)
   def new?
-    user.creator_or_higher?  # Only creators+ can see upload form
+    user&.role_admin?
   end
 
-  # CREATE action - Submit form (POST /media_items)
+  # ADMIN ONLY: Submit upload form (POST /media_items)
   def create?
-    user.creator_or_higher?  # Same permission to submit
+    user&.role_admin?
   end
 
+  # All can view media list
   def index?
-    true  # All authenticated users can list
+    true
   end
 
+  # Published content visible to all, others only to owner/admin
   def show?
-    record.published? || user_has_access?
+    return true if record.published?
+    user_is_owner_or_admin?
   end
 
+  # ADMIN ONLY: Edit media
+  def edit?
+    user&.role_admin?
+  end
+
+  # ADMIN ONLY: Update media
   def update?
-    user == record.user || user.moderator_or_higher?
+    user&.role_admin?
   end
 
+  # ADMIN ONLY: Moderate media
   def moderate?
-    user.moderator_or_higher?
+    user&.role_admin?
   end
 
+  # ADMIN ONLY: Delete media
   def destroy?
-    user == record.user || user.admin?
+    user&.role_admin?
   end
 
-  # Strong params per action/role
+  # ADMIN ONLY: Upload video, image, or media files
+  def upload_file?
+    user&.role_admin?
+  end
+
+  # Strong params - only admin can set any attributes
   def permitted_attributes_for_create
-    %i[title description duration genre tags age_rating release_date]
+    if user&.role_admin?
+      %i[title description file_key content_type status category_id release_date]
+    else
+      []
+    end
   end
 
   def permitted_attributes_for_update
-    if user.admin?
-      %i[title description status genre tags age_rating video_quality]
-    elsif user == record.user
-      %i[title description genre tags]
+    if user&.role_admin?
+      %i[title description file_key content_type status category_id release_date]
     else
       []
     end
@@ -53,16 +71,14 @@ class MediaItemPolicy < ApplicationPolicy
 
   private
 
-  def user_has_access?
-    user.present? && (user.creator_or_higher? || record.user_id == user.id)
+  def user_is_owner_or_admin?
+    user.present? && (user == record.user || user.role_admin?)
   end
 
   class Scope < Scope
     def resolve
-      if user.admin?
+      if user&.role_admin?
         scope.all
-      elsif user.moderator_or_higher?
-        scope.where(status: %i[published processing])
       else
         scope.published
       end

@@ -1,0 +1,83 @@
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4">
+  <div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <div class="mb-8">
+      <div class="flex justify-between items-start">
+        <div>
+          <h1 class="text-4xl font-bold text-gray-800"><%= @category.name %></h1>
+          <p class="text-gray-600 mt-2"><%= @category.description %></p>
+          <div class="mt-4 flex gap-2">
+            <span class="inline-block bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1 rounded-full">
+              <%= pluralize(@category.media_items.count, 'item') %>
+            </span>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <%= link_to "Edit", edit_category_path(@category), class: "bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-lg transition duration-200" %>
+          <%= link_to "Back", categories_path, class: "bg-primary hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200" %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Media Items -->
+    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6">Media Items in this Category</h2>
+
+      <% if @media_items.any? %>
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead>
+              <tr class="border-b-2 border-gray-200">
+                <th class="text-left py-3 px-4 font-semibold text-gray-700">Title</th>
+                <th class="text-left py-3 px-4 font-semibold text-gray-700">Type</th>
+                <th class="text-left py-3 px-4 font-semibold text-gray-700">Status</th>
+                <th class="text-left py-3 px-4 font-semibold text-gray-700">Created</th>
+                <th class="text-left py-3 px-4 font-semibold text-gray-700">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @media_items.each do |item| %>
+                <tr class="border-b border-gray-200 hover:bg-gray-50 transition">
+                  <td class="py-3 px-4"><%= link_to item.title, media_item_path(item), class: "text-primary hover:text-blue-700 font-medium" %></td>
+                  <td class="py-3 px-4">
+                    <span class="inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full">
+                      <%= item.content_type&.titleize || 'Unknown' %>
+                    </span>
+                  </td>
+                  <td class="py-3 px-4">
+                    <span class="px-3 py-1 rounded-full text-sm font-semibold <%= case item.status
+                      when 'draft' then 'bg-gray-100 text-gray-800'
+                      when 'processing' then 'bg-yellow-100 text-yellow-800'
+                      when 'published' then 'bg-green-100 text-green-800'
+                      when 'archived' then 'bg-red-100 text-red-800'
+                      else 'bg-gray-100 text-gray-800'
+                    end %>">
+                      <%= item.status.titleize %>
+                    </span>
+                  </td>
+                  <td class="py-3 px-4 text-sm text-gray-600"><%= item.created_at.strftime('%b %d, %Y') %></td>
+                  <td class="py-3 px-4">
+                    <%= link_to "View", media_item_path(item), class: "text-primary hover:text-blue-700 text-sm font-medium" %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="mt-6">
+          <%= will_paginate @media_items %>
+        </div>
+      <% else %>
+        <div class="text-center py-12">
+          <svg class="w-16 h-16 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+          <h3 class="text-xl font-bold text-gray-800 mb-2">No media items yet</h3>
+          <p class="text-gray-600">No media items have been added to this category</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

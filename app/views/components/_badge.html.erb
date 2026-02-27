@@ -1,0 +1,17 @@
+<!-- app/views/components/_badge.html.erb -->
+<%# 
+  Badge component for labels and tags
+  
+  Usage:
+  <% render 'components/badge', text: 'Active', type: 'success' %>
+  <% render 'components/badge', text: 'Pending', type: 'warning' %>
+  
+  - text: Badge text (required)
+  - type: 'primary', 'success', 'warning', 'danger', 'gray' (default: 'gray')
+%>
+
+<% type ||= 'gray' %>
+
+<span class="badge badge-<%= type %>">
+  <%= text %>
+</span>

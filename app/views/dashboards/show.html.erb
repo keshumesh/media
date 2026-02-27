@@ -21,17 +21,17 @@
 
       <!-- Stats Cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="stat-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-shadow">
+        <%= link_to media_items_path, class: "stat-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-shadow hover:bg-purple-50 cursor-pointer" do %>
           <div class="flex items-center">
             <div class="p-3 bg-purple-100 rounded-xl">
-              <svg class="w-8 h-8 text-purple-600" fill="currentColor"><!-- video icon --></svg>
+              <svg class="w-8 h-8 text-purple-600" fill="currentColor" viewBox="0 0 24 24"><path d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6z"/></svg>
             </div>
             <div class="ml-6">
               <p class="text-3xl font-bold text-gray-900"><%= @user_stats[:total_uploads] %></p>
               <p class="text-gray-600">Total Uploads</p>
             </div>
           </div>
-        </div>
+        <% end %>
 
         <div class="stat-card bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:shadow-xl transition-shadow">
           <div class="flex items-center">

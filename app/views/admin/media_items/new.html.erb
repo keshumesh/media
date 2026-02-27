@@ -1,34 +1,81 @@
-<div class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md">
-  <h1 class="text-2xl font-bold mb-4">Add New Media Item</h1>
-
-  <%= form_with(model: @media_item, local: true) do |form| %>
-    <div class="mb-4">
-      <%= form.label :title, class: "block text-gray-700" %>
-      <%= form.text_field :title, class: "w-full px-3 py-2 border rounded-md" %>
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-2xl mx-auto">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-4xl font-bold text-gray-900">Add New Media Item</h1>
+      <p class="text-gray-600 mt-2">Upload and configure a new media item for your platform</p>
     </div>
 
-    <div class="mb-4">
-      <%= form.label :description, class: "block text-gray-700" %>
-      <%= form.text_area :description, rows: 5, class: "w-full px-3 py-2 border rounded-md" %>
-    </div>
+    <!-- Form Card -->
+    <div class="card">
+      <div class="card-body">
+        <%= form_with(model: [:admin, @media_item], local: true) do |form| %>
+          
+          <!-- Error Messages -->
+          <% if @media_item.errors.any? %>
+            <div class="alert alert-error mb-6">
+              <div class="alert-icon">
+                <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"/></svg>
+              </div>
+              <div class="alert-content">
+                <p class="alert-title"><%= pluralize(@media_item.errors.count, "error") %> prohibited this media item:</p>
+                <ul class="list-disc list-inside text-sm mt-2">
+                  <% @media_item.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            </div>
+          <% end %>
 
-    <div class="mb-4">
-      <%= form.label :category_id, "Category", class: "block text-gray-700" %>
-      <%= form.collection_select :category_id, @categories, :id, :name, prompt: "Select Category", class: "w-full px-3 py-2 border rounded-md" %>
-    </div>
+          <!-- Title Field -->
+          <div class="form-group">
+            <%= form.label :title, class: "form-label" %>
+            <%= form.text_field :title, class: "form-input", placeholder: "Enter media title" %>
+          </div>
 
-    <div class="mb-4">
-      <%= form.label :release_date, class: "block text-gray-700" %>
-      <%= form.date_select :release_date, start_year: 1900, end_year: Date.today.year + 5, class: "w-full px-3 py-2 border rounded-md" %>
-    </div>
+          <!-- Description Field -->
+          <div class="form-group">
+            <%= form.label :description, class: "form-label" %>
+            <%= form.text_area :description, rows: 5, class: "form-textarea", placeholder: "Enter detailed description" %>
+          </div>
 
-    <div class="mb-4">
-      <%= form.label :media_type, "Media Type", class: "block text-gray-700" %>
-      <%= form.select :media_type, options_for_select(MediaItem.media_types.keys.map { |type| [type.titleize, type] }), prompt: "Select Media Type", class: "w-full px-3 py-2 border rounded-md" %>
+          <!-- Category Field -->
+          <div class="form-group">
+            <%= form.label :category_id, "Category", class: "form-label" %>
+            <% if @categories.exists? %>
+              <%= form.collection_select :category_id, @categories, :id, :name, { prompt: "Select a category" }, class: "form-input" %>
+            <% else %>
+              <p class="text-red-600 text-sm">No categories available. Please create a category first.</p>
+            <% end %>
+          </div>
+
+          <!-- Release Date Field -->
+          <div class="form-group">
+            <%= form.label :release_date, class: "form-label" %>
+            <%= form.date_field :release_date, class: "form-input" %>
+          </div>
+
+          <!-- Content Type Field -->
+          <div class="form-group">
+            <%= form.label :content_type, "Content Type", class: "form-label" %>
+            <%= form.select :content_type, [["Video", "video"], ["Image", "image"], ["Audio", "audio"], ["Document", "document"], ["Other", "other"]], { prompt: "Select content type" }, class: "form-input" %>
+          </div>
+
+          <!-- File Upload -->
+          <div class="form-group">
+            <%= form.label :file_key, "Media File", class: "form-label" %>
+            <%= form.file_field :file_key, class: "form-input", accept: "video/*,image/*,audio/*,.pdf" %>
+            <p class="form-help">Upload your media file (video, image, audio, or document)</p>
+          </div>
+
+          <!-- Submit Buttons -->
+          <div class="flex gap-3 pt-6">
+            <%= form.submit "Create Media Item", class: "btn-primary flex-1" %>
+            <%= link_to "Cancel", admin_media_items_path, class: "btn-secondary flex-1 text-center" %>
+          </div>
+        <% end %>
+      </div>
     </div>
-    
-    <div class="mb-4">
-      <%= form.submit "Create Media Item", class: "w-full bg-purple-600 text-white py-2 px-4 rounded-md hover:bg-purple-700" %>
-    </div>
-    <% end %>
+  </div>
 </div>

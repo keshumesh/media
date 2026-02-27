@@ -1,0 +1,346 @@
+<!-- app/views/pages/design_guide.html.erb -->
+<!--
+  Design System Showcase Page
+  
+  This page demonstrates all available components and styling options
+  
+  Route: Add to config/routes.rb if needed:
+  get 'design-guide', to: 'pages#design_guide'
+  
+  Then visit: http://localhost:3000/design-guide
+-->
+
+<div class="bg-gradient-to-b from-blue-50 to-indigo-50 min-h-screen">
+  <!-- Page Header -->
+  <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16">
+    <div class="max-w-6xl mx-auto px-4">
+      <h1 class="text-5xl font-bold mb-4">Design System Showcase</h1>
+      <p class="text-blue-100 text-xl">Comprehensive guide to all components and styling options</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-6xl mx-auto px-4 py-16 space-y-16">
+    
+    <!-- COLORS SECTION -->
+    <section>
+      <h2 class="text-3xl font-bold text-gray-900 mb-8">Color Palette</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Blue -->
+        <div class="card">
+          <div class="h-24 bg-blue-600 rounded-t-lg"></div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Primary Blue</p>
+            <p class="text-sm text-gray-600">#3B82F6</p>
+          </div>
+        </div>
+        
+        <!-- Purple -->
+        <div class="card">
+          <div class="h-24 bg-purple-600 rounded-t-lg"></div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Secondary</p>
+            <p class="text-sm text-gray-600">#8B5CF6</p>
+          </div>
+        </div>
+        
+        <!-- Green -->
+        <div class="card">
+          <div class="h-24 bg-green-600 rounded-t-lg"></div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Success</p>
+            <p class="text-sm text-gray-600">#10B981</p>
+          </div>
+        </div>
+        
+        <!-- Red -->
+        <div class="card">
+          <div class="h-24 bg-red-600 rounded-t-lg"></div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Danger</p>
+            <p class="text-sm text-gray-600">#EF4444</p>
+          </div>
+        </div>
+        
+        <!-- Amber -->
+        <div class="card">
+          <div class="h-24 bg-amber-500 rounded-t-lg"></div>
+          <div class="p-4">
+            <p class="font-semibold text-gray-900">Warning</p>
+            <p class="text-sm text-gray-600">#F59E0B</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUTTONS SECTION -->
+    <section>
+      <h2 class="text-3xl font-bold text-gray-900 mb-8">Buttons</h2>
+      
+      <div class="card">
+        <div class="card-body space-y-6">
+          <!-- Basic Buttons -->
+          <div>
+            <h3 class="font-semibold text-gray-900 mb-4">Button Variants</h3>
+            <div class="flex flex-wrap gap-4">
+              <button class="btn-primary">Primary Button</button>
+              <button class="btn-secondary">Secondary Button</button>
+              <button class="btn-danger">Danger Button</button>
+              <button class="btn-success">Success Button</button>
+              <button class="btn-outline">Outline Button</button>
+            </div>
+          </div>
+
+          <!-- Button Sizes -->
+          <div>
+            <h3 class="font-semibold text-gray-900 mb-4">Button Sizes</h3>
+            <div class="flex flex-wrap items-center gap-4">
+              <button class="btn-primary btn-sm">Small Button</button>
+              <button class="btn-primary">Regular Button</button>
+              <button class="btn-primary btn-lg">Large Button</button>
+            </div>
+          </div>
+
+          <!-- Button States -->
+          <div>
+            <h3 class="font-semibold text-gray-900 mb-4">Button States</h3>
+            <div class="flex flex-wrap gap-4">
+              <button class="btn-primary">Normal</button>
+              <button class="btn-primary hover:bg-blue-700">Hover</button>
+              <button class="btn-primary opacity-50 cursor-not-allowed">Disabled</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BADGES SECTION -->
+    <section>
+      <h2 class="text-3xl font-bold text-gray-900 mb-8">Badges</h2>
+      
+      <div class="card">
+        <div class="card-body">
+          <div class="flex flex-wrap gap-3">
+            <% render 'components/badge', text: 'Primary', type: 'primary' %>
+            <% render 'components/badge', text: 'Success', type: 'success' %>
+            <% render 'components/badge', text: 'Warning', type: 'warning' %>
+            <% render 'components/badge', text: 'Danger', type: 'danger' %>
+            <% render 'components/badge', text: 'Gray', type: 'gray' %>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTS SECTION -->
+    <section>
+      <h2 class="text-3xl font-bold text-gray-900 mb-8">Alerts</h2>
+      
+      <div class="space-y-4">
+        <% render 'components/alert', type: 'info', title: 'Information', message: 'This is an informational message.' %>
+        <% render 'components/alert', type: 'success', title: 'Success!', message: 'Your action was completed successfully.' %>
+        <% render 'components/alert', type: 'warning', title: 'Warning', message: 'Please be careful with this action.' %>
+        <% render 'components/alert', type: 'error', title: 'Error!', message: 'Something went wrong. Please try again.' %>
+        <% render 'components/alert', message: 'Simple alert without a title.' %>
+      </div>
+    </section>
+
+    <!-- CARDS SECTION -->
+    <section>
+      <h2 class="text-3xl font-bold text-gray-900 mb-8">Cards</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <% render 'components/card', title: 'Simple Card', subtitle: 'With header' do %>
+          <p>This card demonstrates the basic card layout with a title and subtitle.</p>
+        <% end %>
+
+        <% render 'components/card' do %>
+          <p>This is a card without a header for simple content display.</p>
+        <% end %>
+
+        <% render 'components/card', title: 'Features', padding: 'lg' do %>
+          <ul class="list-disc list-inside space-y-2">
+            <li>Clean design</li>
+            <li>Responsive layout</li>
+            <li>Easily customizable</li>
+          </ul>
+        <% end %>
+
+        <% render 'components/card', title: 'Interactive Card' do %>
+          <div class="space-y-3">
+            <p class="text-sm text-gray-600">Try interacting with elements:</p>
+            <button class="btn-primary btn-sm">Learn More</button>
+          </div>
+        <% end %>
+      </div>
+    </section>
+
+    <!-- FORM ELEMENTS SECTION -->
+    <section>
+      <h2 class="text-3xl font-bold text-gray-900 mb-8">Form Elements</h2>
+      
+      <% render 'components/card', title: 'Form Example' do %>
+        <form class="space-y-6">
+          <!-- Text Input -->
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" placeholder="Enter your full name">
+            <p class="form-help">This will be displayed on your profile.</p>
+          </div>
+
+          <!-- Email Input -->
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" class="form-input" placeholder="your@email.com">
+          </div>
+
+          <!-- Password Input -->
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" placeholder="••••••••">
+            <p class="form-help">Minimum 8 characters</p>
+          </div>
+
+          <!-- Textarea -->
+          <div class="form-group">
+            <label class="form-label">Bio</label>
+            <textarea class="form-textarea" rows="4" placeholder="Tell us about yourself..."></textarea>
+          </div>
+
+          <!-- Select -->
+          <div class="form-group">
+            <label class="form-label">Country</label>
+            <select class="form-input">
+              <option>Select a country...</option>
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>Canada</option>
+            </select>
+          </div>
+
+          <!-- Checkbox -->
+          <div class="form-group">
+            <label class="flex items-center">
+              <input type="checkbox" class="w-4 h-4 text-blue-600">
+              <span class="ml-2 text-gray-700">I agree to the terms and conditions</span>
+            </label>
+          </div>
+
+          <!-- Buttons -->
+          <div class="flex gap-3 pt-4">
+            <button type="submit" class="btn-primary">Submit</button>
+            <button type="reset" class="btn-secondary">Clear</button>
+          </div>
+        </form>
+      <% end %>
+    </section>
+
+    <!-- TYPOGRAPHY SECTION -->
+    <section>
+      <h2 class="text-3xl font-bold text-gray-900 mb-8">Typography</h2>
+      
+      <% render 'components/card' do %>
+        <div class="space-y-6">
+          <div>
+            <h1 class="text-4xl font-bold text-gray-900">Heading 1 - 4xl Bold</h1>
+            <p class="text-sm text-gray-500 mt-2">Used for page titles</p>
+          </div>
+
+          <div>
+            <h2 class="text-2xl font-semibold text-gray-900">Heading 2 - 2xl Semibold</h2>
+            <p class="text-sm text-gray-500 mt-2">Used for major sections</p>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-semibold text-gray-900">Heading 3 - xl Semibold</h3>
+            <p class="text-sm text-gray-500 mt-2">Used for subsections</p>
+          </div>
+
+          <div>
+            <p class="text-base text-gray-900">Body text - 16px regular</p>
+            <p class="text-sm text-gray-500 mt-2">Used for main content</p>
+          </div>
+
+          <div>
+            <p class="text-sm text-gray-600">Small text - 14px regular</p>
+            <p class="text-xs text-gray-500 mt-2">Used for labels and help text</p>
+          </div>
+
+          <div>
+            <p class="text-gray-600">Normal text color</p>
+            <p class="text-muted">Muted text color (less emphasis)</p>
+            <p class="text-soft">Soft text color (minimal emphasis)</p>
+          </div>
+        </div>
+      <% end %>
+    </section>
+
+    <!-- SPACING SECTION -->
+    <section>
+      <h2 class="text-3xl font-bold text-gray-900 mb-8">Spacing System</h2>
+      
+      <% render 'components/card' do %>
+        <div class="space-y-4">
+          <div>
+            <p class="text-sm text-gray-600 mb-2">Spacing: 4px (xs)</p>
+            <div class="flex gap-1">
+              <div class="w-12 h-12 bg-blue-100 flex items-center justify-center text-xs font-semibold">4px</div>
+              <div class="w-12 h-12 bg-blue-100 flex items-center justify-center text-xs font-semibold">4px</div>
+              <div class="w-12 h-12 bg-blue-100 flex items-center justify-center text-xs font-semibold">4px</div>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-sm text-gray-600 mb-2">Spacing: 8px (sm)</p>
+            <div class="flex gap-2">
+              <div class="w-12 h-12 bg-purple-100 flex items-center justify-center text-xs font-semibold">8px</div>
+              <div class="w-12 h-12 bg-purple-100 flex items-center justify-center text-xs font-semibold">8px</div>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-sm text-gray-600 mb-2">Spacing: 16px (lg)</p>
+            <div class="flex gap-4">
+              <div class="w-16 h-16 bg-green-100 flex items-center justify-center text-xs font-semibold">16px</div>
+              <div class="w-16 h-16 bg-green-100 flex items-center justify-center text-xs font-semibold">16px</div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </section>
+
+    <!-- RESPONSIVE SECTION -->
+    <section>
+      <h2 class="text-3xl font-bold text-gray-900 mb-8">Responsive Design</h2>
+      
+      <% render 'components/card', title: 'Responsive Grid' do %>
+        <p class="text-sm text-gray-600 mb-4">Resize your browser to see the responsive layout in action.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-blue-100 rounded-lg p-4 flex items-center justify-center h-32">
+            <p class="text-center text-sm font-semibold">1 col (mobile)</p>
+          </div>
+          <div class="bg-purple-100 rounded-lg p-4 flex items-center justify-center h-32">
+            <p class="text-center text-sm font-semibold">2 cols (tablet)</p>
+          </div>
+          <div class="bg-green-100 rounded-lg p-4 flex items-center justify-center h-32">
+            <p class="text-center text-sm font-semibold">4 cols (desktop)</p>
+          </div>
+          <div class="bg-amber-100 rounded-lg p-4 flex items-center justify-center h-32">
+            <p class="text-center text-sm font-semibold">4 cols (desktop)</p>
+          </div>
+        </div>
+      <% end %>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="bg-gray-900 text-white py-12">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <p class="text-gray-400">This is a component showcase page</p>
+      <p class="text-sm text-gray-500 mt-2">
+        For detailed documentation, see DESIGN_SYSTEM.md and DESIGN_IMPLEMENTATION.md
+      </p>
+    </div>
+  </div>
+</div>

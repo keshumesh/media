@@ -59,4 +59,8 @@ end
 gem 'devise'  # Authentication
 gem 'pundit'  # Authorization
 gem 'cancancan'
+gem 'will_paginate', '~> 4.0'  # Pagination
+
+# Styling
+gem "tailwindcss-rails"
 

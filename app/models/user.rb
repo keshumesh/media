@@ -5,6 +5,8 @@ class User < ApplicationRecord
 
   has_many :media_items, dependent: :destroy
   has_many :playlists, dependent: :destroy
+  has_many :reviews, dependent: :destroy
+  has_many :stream_sessions, dependent: :destroy
 
   enum role: { user: 0, creator: 1, moderator: 2, admin: 3 }, _prefix: :role
 

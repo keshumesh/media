@@ -1,0 +1,36 @@
+<!-- app/views/components/_form_field.html.erb -->
+<%# 
+  Form field component for consistent form styling
+  
+  Usage:
+  <% render 'components/form_field', form: f, field: :email, label: 'Email Address', type: :email_field %>
+  <% render 'components/form_field', form: f, field: :message, label: 'Message', type: :text_area %>
+  
+  - form: Form builder object (required)
+  - field: Field name (required)
+  - label: Field label (optional, auto-generated if not provided)
+  - type: :text_field, :email_field, :password_field, :text_area, etc. (default: :text_field)
+  - help: Help text (optional)
+  - required: true/false (default: false)
+  - options: Additional options to pass to the form field
+%>
+
+<% type ||= :text_field %>
+<% helper_method = type %>
+<% options ||= {} %>
+
+<div class="form-group">
+  <% if label.present? %>
+    <% label_html = { class: "form-label" }; label_html["#{field}[required]"] = "required" if required %>
+    <%= form.label field, label, label_html %>
+  <% end %>
+  
+  <%= form.send(helper_method, field, {
+    class: "form-#{type == :text_area ? 'textarea' : 'input'}",
+    **options
+  }) %>
+  
+  <% if help.present? %>
+    <p class="form-help"><%= help %></p>
+  <% end %>
+</div>

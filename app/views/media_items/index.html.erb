@@ -1,8 +1,11 @@
 <div class="max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-md">
     <h1 class="text-2xl font-bold mb-4">Media Items</h1>
     
+    <!-- Upload button - Admin only -->
     <div class="mb-4">
-        <%= link_to "Add New Media Item", new_media_item_path, class: "inline-block bg-purple-600 text-white py-2 px-4 rounded-md hover:bg-purple-700" %>
+        <% if user_signed_in? && current_user.role_admin? %>
+            <%= link_to "Add New Media Item", new_media_item_path, class: "inline-block bg-purple-600 text-white py-2 px-4 rounded-md hover:bg-purple-700" %>
+        <% end %>
     </div>
     
     <table class="w-full table-auto border-collapse">
@@ -21,12 +24,13 @@
             <td class="border px-4 py-2"><%= media_item.title %></td>
             <td class="border px-4 py-2"><%= media_item.category.name if media_item.category %></td>
             <td class="border px-4 py-2"><%= media_item.release_date.strftime("%B %d, %Y") if media_item.release_date %></td>
-            <td class="border px-4 py-2"><%= media_item.media_type.titleize %></td>
+            <td class="border px-4 py-2"><%= media_item.content_type&.titleize %></td>
             <td class="border px-4 py-2">
-                <%= link_to "View", media_item_path(media_item), class: "text-blue-600 hover:underline" %> |
-                <% if user_signed_in? && current_user.creator_or_higher? %>
-                <%= link_to "Edit", edit_media_item_path(media_item), class: "text-green-600 hover:underline" %> |
-                <%= link_to "Delete", media_item_path(media_item), method: :delete, data: { confirm: "Are you sure?" }, class: "text-red-600 hover:underline" %>
+                <%= link_to "View", media_item_path(media_item), class: "text-blue-600 hover:underline" %>
+                <!-- Edit/Delete - Admin only -->
+                <% if user_signed_in? && current_user.role_admin? %>
+                    | <%= link_to "Edit", edit_media_item_path(media_item), class: "text-green-600 hover:underline" %>
+                    | <%= link_to "Delete", media_item_path(media_item), method: :delete, data: { confirm: "Are you sure?" }, class: "text-red-600 hover:underline" %>
                 <% end %>
             </td>
             </tr>
@@ -35,6 +39,6 @@
     </table>
     
     <div class="mt-6">
-        <%= paginate @media_items, theme: 'tailwind' %>
+        <%= will_paginate @media_items %>
     </div>
 </div>

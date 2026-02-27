@@ -1,0 +1,271 @@
+/* Custom component styles */
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition duration-200 ease-in-out cursor-pointer inline-flex items-center justify-center;
+  }
+  
+  .btn-primary {
+    @apply btn bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-gray-200 text-gray-800 hover:bg-gray-300 active:bg-gray-400 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 active:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-success {
+    @apply btn bg-green-600 text-white hover:bg-green-700 active:bg-green-800 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-gray-300 text-gray-900 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 text-lg;
+  }
+
+  /* Form Elements */
+  .form-input {
+    @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 placeholder-gray-400;
+  }
+
+  .form-input:disabled {
+    @apply bg-gray-100 cursor-not-allowed opacity-60;
+  }
+
+  .form-textarea {
+    @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 placeholder-gray-400 resize-vertical;
+  }
+
+  .form-textarea:disabled {
+    @apply bg-gray-100 cursor-not-allowed opacity-60;
+  }
+  
+  .form-label {
+    @apply block text-sm font-medium text-gray-700 mb-2;
+  }
+
+  .form-label.required::after {
+    @apply text-red-600 ml-1;
+    content: '*';
+  }
+  
+  .form-group {
+    @apply mb-6;
+  }
+
+  .form-help {
+    @apply mt-2 text-sm text-gray-500;
+  }
+
+  .form-error {
+    @apply mt-2 text-sm text-red-600;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-200;
+  }
+
+  .card-body {
+    @apply px-6 py-8 sm:px-10;
+  }
+
+  .card-header {
+    @apply px-6 py-4 border-b border-gray-200 bg-gray-50;
+  }
+
+  /* Alerts */
+  .alert {
+    @apply rounded-lg p-4 flex items-start gap-3;
+  }
+
+  .alert-error {
+    @apply bg-red-50 border-l-4 border-red-500 text-red-800;
+  }
+
+  .alert-warning {
+    @apply bg-amber-50 border-l-4 border-amber-500 text-amber-800;
+  }
+
+  .alert-info {
+    @apply bg-blue-50 border-l-4 border-blue-500 text-blue-800;
+  }
+
+  .alert-success {
+    @apply bg-green-50 border-l-4 border-green-500 text-green-800;
+  }
+
+  .alert-icon {
+    @apply flex-shrink-0 h-5 w-5;
+  }
+
+  .alert-content {
+    @apply flex-grow;
+  }
+
+  .alert-title {
+    @apply font-medium;
+  }
+
+  .alert-message {
+    @apply text-sm mt-1;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .badge-primary {
+    @apply bg-blue-100 text-blue-800;
+  }
+
+  .badge-success {
+    @apply bg-green-100 text-green-800;
+  }
+
+  .badge-warning {
+    @apply bg-amber-100 text-amber-800;
+  }
+
+  .badge-danger {
+    @apply bg-red-100 text-red-800;
+  }
+
+  .badge-gray {
+    @apply bg-gray-100 text-gray-800;
+  }
+
+  /* Tables */
+  .table {
+    @apply w-full border-collapse;
+  }
+
+  .table th {
+    @apply bg-gray-50 px-6 py-3 text-left text-sm font-semibold text-gray-900 border-b border-gray-200;
+  }
+
+  .table td {
+    @apply px-6 py-4 border-b border-gray-200 text-sm;
+  }
+
+  .table tbody tr:hover {
+    @apply bg-gray-50;
+  }
+
+  /* Links */
+  .link {
+    @apply text-blue-600 hover:text-blue-700 underline transition duration-200;
+  }
+
+  .link-no-underline {
+    @apply text-blue-600 hover:text-blue-700 hover:underline transition duration-200;
+  }
+
+  /* Text Utilities */
+  .text-muted {
+    @apply text-gray-500;
+  }
+
+  .text-soft {
+    @apply text-gray-400;
+  }
+
+  /* Navigation */
+  .nav-link {
+    @apply px-3 py-2 rounded-md text-sm font-medium transition duration-200;
+  }
+
+  .nav-link-active {
+    @apply bg-blue-600 text-white;
+  }
+
+  .nav-link:hover {
+    @apply bg-blue-50 text-blue-600;
+  }
+
+  /* Dividers */
+  .divider {
+    @apply border-t border-gray-200;
+  }
+
+  /* Loading Skeleton */
+  .skeleton {
+    @apply bg-gray-200 rounded animate-pulse;
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in;
+  }
+
+  /* Page Layouts */
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12;
+  }
+
+  .section {
+    @apply py-12 border-b border-gray-200 last:border-0;
+  }
+
+  .section-title {
+    @apply text-3xl font-bold text-gray-900 mb-6;
+  }
+
+  .section-subtitle {
+    @apply text-lg text-gray-600 mb-8;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  /* Gradient backgrounds */
+  .gradient-blue {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+
+  .gradient-purple {
+    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+  }
+
+  /* Box shadow utilities */
+  .shadow-soft {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .shadow-hover {
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Smooth transitions */
+  .transition-smooth {
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  /* Focus ring utility */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+  }
+}

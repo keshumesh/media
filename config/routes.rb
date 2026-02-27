@@ -1,27 +1,12 @@
 Rails.application.routes.draw do
-  get "category/index"
-  get "category/show"
-  get "category/new"
-  get "review/index"
-  get "review/show"
-  get "review/new"
-  get "playlist/index"
-  get "playlist/show"
-  get "playlist/new"
-  get "playlist_item/index"
-  get "playlist_item/show"
-  get "playlist_item/new"
-  get "media_item/index"
-  get "media_item/show"
-  get "media_item/new"
-  get "home/index"
+  # Authentication
   devise_for :users, controllers: {
     registrations: 'users/registrations',  # Custom signup
     sessions: 'users/sessions'             # Custom login
   }
 
-  # Role-gated routes
-  scope module: :admin do
+  # Admin routes
+  namespace :admin do
     resources :media_items do
       member do
         patch :moderate
@@ -29,13 +14,36 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :media_items, only: [:index, :show]  # Public
-  authenticate :user, ->(u) { u.creator_or_higher? } do
-    resources :media_items, except: [:index, :show]
-    resources :playlists
-    resources :reviews, only: [:create, :update, :destroy]
-    resources :categories, only: [:index, :show]
+  # Authenticated user routes
+  authenticate :user do
+    # Only admins can create/edit/delete media items
+    resources :media_items, only: [:new, :create, :edit, :update, :destroy] do
+      resources :reviews
+      resources :stream_sessions, only: [:create] do
+        member do
+          get :start
+        end
+      end
+    end
+    resources :categories
+    resources :playlists do
+      resources :playlist_items, only: [:new, :create, :destroy] do
+        member do
+          patch :move
+        end
+      end
+    end
+    resources :stream_sessions, only: [:index, :show, :destroy] do
+      member do
+        patch :update_status
+      end
+    end
     resources :users, only: [:show]  # User profiles
+  end
+
+  # Public media items (everyone can view)
+  resources :media_items, only: [:index, :show] do
+    resources :reviews, only: [:index, :show]
   end
 
   authenticated :user do
@@ -44,21 +52,16 @@ Rails.application.routes.draw do
 
   get 'dashboard', to: 'dashboards#show', as: :dashboard
 
-
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
-
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  # Health check
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Render dynamic PWA files from app/views/pwa/*
+  # PWA routes
   get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
 
-  # routes.rb
+  # Test debug
   get '/test/debug', to: 'test#debug'
 
-
-  # Defines the root path route ("/")
+  # Root route
   root "home#index"
 end

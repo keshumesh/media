@@ -1,0 +1,66 @@
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4">
+  <div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <div class="mb-8">
+      <div class="flex justify-between items-center">
+        <div>
+          <h1 class="text-4xl font-bold text-gray-800">My Playlists</h1>
+          <p class="text-gray-600 mt-2">Organize and manage your media playlists</p>
+        </div>
+        <%= link_to "Create Playlist", new_playlist_path, class: "bg-primary hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200" %>
+      </div>
+    </div>
+
+    <!-- Playlists Grid -->
+    <% if @playlists.any? %>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        <% @playlists.each do |playlist| %>
+          <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition hover:translate-y-[-2px] duration-200">
+            <div class="h-40 bg-gradient-to-br from-primary to-indigo-600 rounded-t-xl flex items-center justify-center">
+              <svg class="w-16 h-16 text-white opacity-50" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M5 3a2 2 0 00-2 2v6h6V5a2 2 0 00-2-2H5zm6 0a2 2 0 00-2 2v6h6V5a2 2 0 00-2-2h-2zM5 13a2 2 0 00-2 2v2h6v-2a2 2 0 00-2-2H5z"></path>
+              </svg>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-gray-800 mb-2"><%= link_to playlist.name, playlist_path(playlist), class: "text-primary hover:text-blue-700" %></h3>
+              <p class="text-gray-600 text-sm mb-4"><%= truncate(playlist.description, length: 100) %></p>
+              
+              <div class="flex items-center gap-2 mb-4">
+                <span class="inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full">
+                  <%= pluralize(playlist.media_items.count, 'item') %>
+                </span>
+                <span class="inline-block <%= case playlist.visibility
+                  when 'public' then 'bg-green-100 text-green-800'
+                  when 'unlisted' then 'bg-yellow-100 text-yellow-800'
+                  else 'bg-gray-100 text-gray-800'
+                end %> text-xs font-semibold px-3 py-1 rounded-full">
+                  <%= playlist.visibility.titleize %>
+                </span>
+              </div>
+
+              <div class="flex gap-2">
+                <%= link_to "View", playlist_path(playlist), class: "flex-1 bg-primary hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg text-center transition duration-200 text-sm" %>
+                <%= link_to "Edit", edit_playlist_path(playlist), class: "flex-1 bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-2 px-4 rounded-lg text-center transition duration-200 text-sm" %>
+                <%= link_to "Delete", playlist_path(playlist), method: :delete, data: { confirm: "Are you sure?" }, class: "flex-1 bg-red-100 hover:bg-red-200 text-red-800 font-semibold py-2 px-4 rounded-lg text-center transition duration-200 text-sm" %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Pagination -->
+      <div class="flex justify-center">
+        <%= will_paginate @playlists %>
+      </div>
+    <% else %>
+      <div class="bg-white rounded-xl shadow-md p-12 text-center">
+        <svg class="w-16 h-16 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+        </svg>
+        <h3 class="text-xl font-bold text-gray-800 mb-2">No playlists yet</h3>
+        <p class="text-gray-600 mb-6">Create your first playlist to organize media items</p>
+        <%= link_to "Create Playlist", new_playlist_path, class: "inline-block bg-primary hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition duration-200" %>
+      </div>
+    <% end %>
+  </div>
+</div>

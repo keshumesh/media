@@ -1,0 +1,96 @@
+<div class="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4">
+  <div class="max-w-4xl mx-auto">
+    <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+      <div class="bg-gradient-to-r from-primary to-indigo-600 px-8 py-6">
+        <h1 class="text-3xl font-bold text-white">Add Media to Playlist</h1>
+        <p class="text-blue-100 mt-2"><%= link_to @playlist.name, @playlist, class: "text-white underline hover:text-blue-100" %></p>
+      </div>
+
+      <div class="p-8">
+        <% if @playlist_item.errors.any? %>
+          <div class="mb-6 p-4 bg-red-50 border-l-4 border-red-500 rounded">
+            <div class="flex items-center gap-3">
+              <svg class="w-5 h-5 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+              </svg>
+              <div>
+                <h3 class="font-semibold text-red-800"><%= pluralize(@playlist_item.errors.count, "error") %> occurred:</h3>
+                <ul class="list-disc list-inside text-sm text-red-700 mt-2">
+                  <% @playlist_item.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            </div>
+          </div>
+        <% end %>
+
+        <!-- Search -->
+        <div class="mb-6">
+          <input type="text" id="searchInput" placeholder="Search media items..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+        </div>
+
+        <!-- Available Media Items -->
+        <div class="mb-8">
+          <h2 class="text-xl font-bold text-gray-800 mb-4">Available Media Items</h2>
+          
+          <% if @available_media_items.any? %>
+            <div class="space-y-3">
+              <% @available_media_items.each do |media_item| %>
+                <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition media-item" data-title="<%= media_item.title.downcase %>">
+                  <div class="flex-1">
+                    <h3 class="font-semibold text-gray-800"><%= media_item.title %></h3>
+                    <p class="text-sm text-gray-600">
+                      <%= media_item.content_type&.titleize || 'Unknown' %> • 
+                      Created <%= media_item.created_at.strftime('%b %d, %Y') %>
+                    </p>
+                    <p class="text-xs text-gray-500 mt-1"><%= truncate(media_item.description, length: 100) %></p>
+                  </div>
+                  
+                  <%= form_with(model: [@playlist, PlaylistItem.new(media_item_id: media_item.id)], local: true, method: :post) do |form| %>
+                    <%= form.hidden_field :media_item_id, value: media_item.id %>
+                    <%= form.submit "Add to Playlist", class: "bg-primary hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-lg transition duration-200 ml-4" %>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+
+            <!-- Pagination -->
+            <div class="mt-6">
+              <%= will_paginate @available_media_items %>
+            </div>
+          <% else %>
+            <div class="text-center py-8 bg-gray-50 rounded-lg">
+              <svg class="w-12 h-12 mx-auto text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+              <h3 class="font-semibold text-gray-700 mb-1">No available media items</h3>
+              <p class="text-sm text-gray-600">All media items are already in this playlist</p>
+            </div>
+          <% end %>
+        </div>
+
+        <!-- Back Button -->
+        <div class="text-center">
+          <%= link_to "Back to Playlist", @playlist, class: "inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold py-3 px-6 rounded-lg transition duration-200" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('searchInput').addEventListener('keyup', function(e) {
+  const searchTerm = e.target.value.toLowerCase();
+  const items = document.querySelectorAll('.media-item');
+  
+  items.forEach(function(item) {
+    const title = item.getAttribute('data-title');
+    if (title.includes(searchTerm)) {
+      item.style.display = 'flex';
+    } else {
+      item.style.display = 'none';
+    }
+  });
+});
+</script>

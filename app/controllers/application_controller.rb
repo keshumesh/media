@@ -14,8 +14,8 @@ class ApplicationController < ActionController::Base
   end
 
   def user_not_authorized
-    flash[:alert] = t('pundit.not_authorized')
-    redirect_to root_path
+    flash[:alert] = 'You are not authorized to perform this action.'
+    redirect_to(request.referrer || root_path)
   end
 
   def record_not_found

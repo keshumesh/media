@@ -1,0 +1,155 @@
+<div class="max-w-2xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+  <div class="mb-6">
+    <%= link_to "← Back", media_item_path(@media_item), class: "text-blue-600 hover:underline font-medium" %>
+  </div>
+
+  <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+    <!-- Header -->
+    <div class="bg-gradient-to-r from-blue-600 to-blue-800 px-6 py-8 text-white">
+      <h1 class="text-3xl font-bold mb-2">Start Streaming</h1>
+      <p class="text-blue-100"><%= @media_item.title %></p>
+    </div>
+
+    <!-- Form -->
+    <div class="p-6">
+      <%= form_with(model: [@media_item, @stream_session], local: true) do |form| %>
+        <% if @stream_session.errors.any? %>
+          <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
+            <h3 class="text-red-900 font-semibold mb-2"><%= pluralize(@stream_session.errors.count, "error") %> prevented saving:</h3>
+            <ul class="list-disc list-inside text-red-800">
+              <% @stream_session.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <!-- Quality Selection -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-gray-900 mb-3">Streaming Quality</label>
+          
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <% StreamSession.qualities.keys.each do |quality| %>
+              <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-500 transition" data-quality="<%= quality %>">
+                <%= form.radio_button :quality, quality, { class: "w-4 h-4 text-blue-600" } %>
+                <span class="ml-3 font-medium text-gray-900"><%= quality.upcase %></span>
+              </label>
+            <% end %>
+          </div>
+          
+          <div id="quality-info" class="mt-2 text-sm text-gray-600">
+            <p>Select a quality based on your connection speed and device.</p>
+          </div>
+          
+          <% if form.object.errors[:quality].any? %>
+            <p class="mt-2 text-red-600 text-sm"><%= form.object.errors[:quality].first %></p>
+          <% end %>
+        </div>
+
+        <!-- Device Type -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold text-gray-900 mb-3">Device Type</label>
+          
+          <div class="grid grid-cols-2 gap-4">
+            <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-500 transition">
+              <%= form.radio_button :device_type, 'Desktop', { class: "w-4 h-4 text-blue-600" } %>
+              <span class="ml-3 font-medium text-gray-900">Desktop</span>
+            </label>
+            <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-500 transition">
+              <%= form.radio_button :device_type, 'Mobile', { class: "w-4 h-4 text-blue-600" } %>
+              <span class="ml-3 font-medium text-gray-900">Mobile</span>
+            </label>
+            <label class="flex items-center p-4 border-2 border-gray-200 rounded-lg cursor-pointer hover:border-blue-500 transition md:col-span-2">
+              <%= form.radio_button :device_type, 'Tablet', { class: "w-4 h-4 text-blue-600" } %>
+              <span class="ml-3 font-medium text-gray-900">Tablet</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Media Info -->
+        <div class="mb-6 bg-gray-50 rounded-lg p-4">
+          <h3 class="font-semibold text-gray-900 mb-2">Media Information</h3>
+          <dl class="space-y-2 text-sm">
+            <% if @media_item.duration.present? %>
+              <div class="flex justify-between">
+                <dt class="text-gray-600">Duration:</dt>
+                <dd class="font-medium text-gray-900"><%= @media_item.duration %> minutes</dd>
+              </div>
+            <% end %>
+            
+            <% if @media_item.content_type.present? %>
+              <div class="flex justify-between">
+                <dt class="text-gray-600">Type:</dt>
+                <dd class="font-medium text-gray-900"><%= @media_item.content_type %></dd>
+              </div>
+            <% end %>
+            
+            <% if @media_item.video_quality.present? %>
+              <div class="flex justify-between">
+                <dt class="text-gray-600">Available Quality:</dt>
+                <dd class="font-medium text-gray-900"><%= @media_item.video_quality %></dd>
+              </div>
+            <% end %>
+            
+            <% if @media_item.filesize.present? %>
+              <div class="flex justify-between">
+                <dt class="text-gray-600">File Size:</dt>
+                <dd class="font-medium text-gray-900"><%= number_to_human_size(@media_item.filesize, units: :binary) %></dd>
+              </div>
+            <% end %>
+          </dl>
+        </div>
+
+        <!-- Stream Quality Info -->
+        <div class="mb-8 border-l-4 border-blue-500 pl-4 py-2 bg-blue-50">
+          <p class="text-sm text-gray-700">
+            <strong>Quality Guide:</strong>
+          </p>
+          <ul class="text-sm text-gray-700 mt-2 space-y-1">
+            <li>🟢 <strong>144p/360p</strong> - Low bandwidth, mobile data</li>
+            <li>🟡 <strong>720p</strong> - Standard HD, recommended for most</li>
+            <li>🔵 <strong>1080p</strong> - Full HD, requires good connection</li>
+            <li>🔴 <strong>4K</strong> - Ultra HD, requires high-speed connection</li>
+          </ul>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex gap-4 pt-6">
+          <%= form.submit "Start Streaming", class: "flex-1 px-4 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition" %>
+          <%= link_to "Cancel", media_item_path(@media_item), class: "flex-1 px-4 py-3 bg-gray-200 text-gray-900 font-semibold rounded-lg hover:bg-gray-300 transition text-center" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Quality selection enhancement
+  document.querySelectorAll('[data-quality]').forEach(element => {
+    element.addEventListener('click', function() {
+      const quality = this.dataset.quality;
+      updateQualityInfo(quality);
+    });
+  });
+
+  function updateQualityInfo(quality) {
+    const info = document.getElementById('quality-info');
+    const infoMap = {
+      '144p': 'Minimum quality, very low bandwidth required',
+      '360p': 'Low quality, suitable for mobile networks',
+      '720p': 'Standard HD, recommended for most connections',
+      '1080p': 'Full HD, requires stable connection with good speed',
+      '4k': 'Ultra HD, requires high-speed connection (50+ Mbps)'
+    };
+    info.textContent = infoMap[quality] || 'Select a quality';
+  }
+
+  // Set default quality if none selected
+  const selectedQuality = document.querySelector('input[name="stream_session[quality]"]:checked');
+  if (selectedQuality) {
+    updateQualityInfo(selectedQuality.value);
+  } else {
+    document.querySelector('input[name="stream_session[quality]"]').checked = true;
+    updateQualityInfo('144p');
+  }
+</script>

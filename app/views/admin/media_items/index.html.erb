@@ -21,7 +21,7 @@
             <td class="border px-4 py-2"><%= media_item.title %></td>
             <td class="border px-4 py-2"><%= media_item.category.name if media_item.category %></td>
             <td class="border px-4 py-2"><%= media_item.release_date.strftime("%B %d, %Y") if media_item.release_date %></td>
-            <td class="border px-4 py-2"><%= media_item.media_type.titleize %></td>
+            <td class="border px-4 py-2"><%= media_item.content_type&.titleize %></td>
             <td class="border px-4 py-2">
                 <%= link_to "View", media_item_path(media_item), class: "text-blue-600 hover:underline" %> |
                 <% if user_signed_in? && current_user.creator_or_higher? %>
@@ -35,6 +35,6 @@
     </table>
     
     <div class="mt-6">
-        <%= paginate @media_items, theme: 'tailwind' %>
+        <%= will_paginate @media_items %>
     </div>
 </div>
