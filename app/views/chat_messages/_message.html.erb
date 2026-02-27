@@ -1,0 +1,26 @@
+<% is_self = viewer && message.user_id == viewer.id %>
+<div class="mb-4 flex <%= is_self ? 'justify-end' : 'justify-start' %>">
+  <div class="max-w-[70%] rounded-lg px-4 py-3 <%= is_self ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-800' %>">
+    <div class="flex items-center gap-2 <%= is_self ? 'justify-end' : 'justify-start' %>">
+      <p class="text-xs <%= is_self ? 'text-blue-100' : 'text-gray-500' %>"><%= message.user.display_name %></p>
+      <p class="text-xs <%= is_self ? 'text-blue-100' : 'text-gray-500' %>"><%= message.created_at.strftime("%b %d, %Y %H:%M") %></p>
+    </div>
+    <% if message.content.present? %>
+      <p class="mt-1"><%= message.content %></p>
+    <% end %>
+    <% if message.attachment.attached? %>
+      <% if message.attachment.content_type&.start_with?("image/") %>
+        <div class="mt-2">
+          <%= image_tag url_for(message.attachment), class: "w-[240px] h-[160px] object-cover rounded-lg border border-gray-200" %>
+        </div>
+      <% else %>
+        <p class="mt-2">
+          <%= link_to message.attachment.filename.to_s, url_for(message.attachment), class: "underline" %>
+        </p>
+      <% end %>
+    <% end %>
+    <% if viewer && message.read_by?(viewer) %>
+      <p class="text-xs mt-2 <%= is_self ? 'text-blue-100' : 'text-green-600' %>">Read</p>
+    <% end %>
+  </div>
+</div>

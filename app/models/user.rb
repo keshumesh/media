@@ -7,8 +7,16 @@ class User < ApplicationRecord
   has_many :playlists, dependent: :destroy
   has_many :reviews, dependent: :destroy
   has_many :stream_sessions, dependent: :destroy
+  has_many :chat_room_memberships, dependent: :destroy
+  has_many :chat_rooms, through: :chat_room_memberships
+  has_many :chat_messages, dependent: :destroy
+  has_many :message_reads, dependent: :destroy
 
   enum role: { user: 0, creator: 1, moderator: 2, admin: 3 }, _prefix: :role
+
+  def display_name
+    username.presence || email.to_s.split("@").first
+  end
 
   # ✅ JSON SERIALIZATION - THIS FIXES YOUR ISSUE
   def as_json(options={})

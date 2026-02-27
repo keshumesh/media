@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_02_21_135600) do
+ActiveRecord::Schema[7.2].define(version: 2026_02_27_120040) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pgcrypto"
   enable_extension "plpgsql"
@@ -24,6 +24,34 @@ ActiveRecord::Schema[7.2].define(version: 2026_02_21_135600) do
   create_enum "stream_status", ["watching", "paused", "completed", "abandoned"]
   create_enum "video_quality_type", ["360p", "480p", "720p", "1080p", "4K"]
 
+  create_table "active_storage_attachments", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "record_type", null: false
+    t.bigint "record_id", null: false
+    t.bigint "blob_id", null: false
+    t.datetime "created_at", null: false
+    t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
+    t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
+  end
+
+  create_table "active_storage_blobs", force: :cascade do |t|
+    t.string "key", null: false
+    t.string "filename", null: false
+    t.string "content_type"
+    t.text "metadata"
+    t.string "service_name", null: false
+    t.bigint "byte_size", null: false
+    t.string "checksum"
+    t.datetime "created_at", null: false
+    t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
+  end
+
+  create_table "active_storage_variant_records", force: :cascade do |t|
+    t.bigint "blob_id", null: false
+    t.string "variation_digest", null: false
+    t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
   create_table "categories", force: :cascade do |t|
     t.string "name", limit: 100, null: false
     t.string "slug", limit: 100, null: false
@@ -35,6 +63,36 @@ ActiveRecord::Schema[7.2].define(version: 2026_02_21_135600) do
     t.datetime "updated_at", null: false
     t.index ["parent_id"], name: "index_categories_on_parent_id"
     t.index ["slug"], name: "index_categories_on_slug", unique: true
+  end
+
+  create_table "chat_messages", force: :cascade do |t|
+    t.bigint "chat_room_id", null: false
+    t.bigint "user_id", null: false
+    t.text "content"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["chat_room_id"], name: "index_chat_messages_on_chat_room_id"
+    t.index ["created_at"], name: "index_chat_messages_on_created_at"
+    t.index ["user_id"], name: "index_chat_messages_on_user_id"
+  end
+
+  create_table "chat_room_memberships", force: :cascade do |t|
+    t.bigint "chat_room_id", null: false
+    t.bigint "user_id", null: false
+    t.string "role", default: "member", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["chat_room_id", "user_id"], name: "index_chat_room_memberships_unique", unique: true
+    t.index ["chat_room_id"], name: "index_chat_room_memberships_on_chat_room_id"
+    t.index ["user_id"], name: "index_chat_room_memberships_on_user_id"
+  end
+
+  create_table "chat_rooms", force: :cascade do |t|
+    t.string "name", null: false
+    t.bigint "created_by_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["name"], name: "index_chat_rooms_on_name"
   end
 
   create_table "media_audits", force: :cascade do |t|
@@ -92,6 +150,17 @@ ActiveRecord::Schema[7.2].define(version: 2026_02_21_135600) do
     t.index ["tags"], name: "index_media_items_on_tags", using: :gin
     t.index ["user_id"], name: "index_media_items_on_user_id"
     t.index ["uuid"], name: "index_media_items_on_uuid", unique: true
+  end
+
+  create_table "message_reads", force: :cascade do |t|
+    t.bigint "chat_message_id", null: false
+    t.bigint "user_id", null: false
+    t.datetime "read_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["chat_message_id", "user_id"], name: "index_message_reads_unique", unique: true
+    t.index ["chat_message_id"], name: "index_message_reads_on_chat_message_id"
+    t.index ["user_id"], name: "index_message_reads_on_user_id"
   end
 
   create_table "playlist_items", force: :cascade do |t|
@@ -213,10 +282,19 @@ ActiveRecord::Schema[7.2].define(version: 2026_02_21_135600) do
     t.index ["uuid"], name: "index_users_on_uuid", unique: true
   end
 
+  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "categories", "categories", column: "parent_id", name: "fk_categories_parents"
+  add_foreign_key "chat_messages", "chat_rooms"
+  add_foreign_key "chat_messages", "users"
+  add_foreign_key "chat_room_memberships", "chat_rooms"
+  add_foreign_key "chat_room_memberships", "users"
+  add_foreign_key "chat_rooms", "users", column: "created_by_id"
   add_foreign_key "media_audits", "media_items"
   add_foreign_key "media_audits", "users"
   add_foreign_key "media_items", "users"
+  add_foreign_key "message_reads", "chat_messages"
+  add_foreign_key "message_reads", "users"
   add_foreign_key "playlist_items", "media_items"
   add_foreign_key "playlist_items", "playlists"
   add_foreign_key "playlists", "users"

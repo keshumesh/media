@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  mount ActionCable.server => "/cable"
+
   # Authentication
   devise_for :users, controllers: {
     registrations: 'users/registrations',  # Custom signup
@@ -36,6 +38,13 @@ Rails.application.routes.draw do
     resources :stream_sessions, only: [:index, :show, :destroy] do
       member do
         patch :update_status
+      end
+    end
+    resources :chat_rooms, only: [:index, :show, :new, :create] do
+      resources :chat_messages, only: [:create] do
+        member do
+          post :read
+        end
       end
     end
     resources :users, only: [:show]  # User profiles
